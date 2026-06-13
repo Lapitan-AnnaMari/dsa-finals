@@ -1,0 +1,62 @@
+﻿<Window x:Class="MidtermExam.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MidtermExam"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="798" 
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal"
+        WindowStyle="None">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="White"/>
+                <GradientStop Color="#FFBFABEC" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <TextBlock TextWrapping="Wrap" Text="Shopping Cart System" Margin="156,8,-37,300" FontSize="38" FontFamily="Arial Black"/>
+        <TextBlock TextWrapping="Wrap" Text="Sort By:" Margin="404,68,340,0" FontWeight="Bold" VerticalAlignment="Top"/>
+        <ComboBox x:Name="SortFilterComboBox" Margin="460,60,220,352" SelectedIndex="0" SelectionChanged="SortFilterComboBox_SelectionChanged">
+            <ComboBoxItem Content="ID"/>
+            <ComboBoxItem Content="Name (A-Z)"/>
+        </ComboBox>
+
+        <TextBlock TextWrapping="Wrap" Text="Search:" Margin="144,68,566,0" FontWeight="Bold" VerticalAlignment="Top"/>
+        <TextBox x:Name="SearchTextBox" Margin="199,60,416,352" VerticalContentAlignment="Center" TextChanged="SearchTextBox_TextChanged"/>
+        <DataGrid x:Name="Itemz" ItemsSource="{Binding shoppings}" AutoGenerateColumns="False"  Margin="24,136,414,117" Background="White" SelectionChanged="Itemz_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="*"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+                <DataGridTextColumn Header="Price" Binding="{Binding Price}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBox Name="IdInput" TextWrapping="Wrap" Margin="90,353,644,60" />
+        <TextBox Name="NameInput" TextWrapping="Wrap" Margin="181,352,423,61"/>
+        <TextBox Name="DescriptionInput" TextWrapping="Wrap" Margin="399,352,190,62"/>
+        <TextBox Name="PriceInput" TextWrapping="Wrap" Margin="630,352,82,61"/>
+        <TextBlock TextWrapping="Wrap" Text="ID" Margin="90,338,443,74" FontWeight="Bold" RenderTransformOrigin="0.51,0.518"/>
+        <TextBlock TextWrapping="Wrap" Text="Name" Margin="181,336,352,79" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Text="Description" Margin="399,337,149,77" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Text="Price" Margin="630,335,-97,78" FontWeight="Bold"/>
+        <Button Content="Add" Margin="227,392,475,18" Background="White" Click="AddClick"/>
+        <Button Content="Remove" Margin="346,392,358,18" Background="White" Click="RemoveClick"/>
+        <Button Content="Add To Cart" Margin="461,392,241,18" Background="White" Click="AddToCartClick"/>
+        <Button Content="Clear" Margin="108,392,594,18" Background="White" Click="ClearClick"/>
+
+        <DataGrid x:Name="Cart" ItemsSource="{Binding cartz}" AutoGenerateColumns="False"  Margin="414,132,24,121" Background="White" SelectionChanged="Cart_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="*"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+                <DataGridTextColumn Header="Price" Binding="{Binding Price}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock TextWrapping="Wrap" Text="Available Items" Margin="134,111,414,301" FontWeight="Bold" RenderTransformOrigin="0.51,0.518" FontSize="16"/>
+        <TextBlock TextWrapping="Wrap" Text="Shopping Cart" Margin="548,111,0,301" FontWeight="Bold" RenderTransformOrigin="0.51,0.518" FontSize="16"/>
+        <Button Content="Remove From Cart" Margin="575,392,97,18" Background="White" Click="RemoveFromCartClick"/>
+    </Grid>
+</Window>

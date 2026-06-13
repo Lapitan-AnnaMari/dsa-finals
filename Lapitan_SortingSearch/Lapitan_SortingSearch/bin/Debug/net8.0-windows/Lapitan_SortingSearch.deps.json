@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Lapitan_SortingSearch/1.0.0": {
+        "runtime": {
+          "Lapitan_SortingSearch.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Lapitan_SortingSearch/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
